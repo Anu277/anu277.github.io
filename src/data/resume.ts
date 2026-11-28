@@ -13,13 +13,21 @@ export interface ResumeEducation {
   detail: string
 }
 
+export interface ResumeCapability {
+  title: string
+  summary: string
+  skills: string[]
+  proofLabel: string
+  proofHref: string
+}
+
 export const RESUME_SUMMARY =
   'AI Engineer building production systems across generative AI, computer vision, local inference, and edge deployment, with hands-on ownership from model evaluation to product integration.'
 
 export const RESUME_EXPERIENCE: ResumeExperience[] = [
   {
     company: 'Eizen AI',
-    role: 'Machine Learning Engineer — Computer Vision',
+    role: 'Machine Learning Engineer | Computer Vision',
     location: 'In-office, Hyderabad · On-site, Vantara, Gujarat',
     period: 'Nov 2025 - Jul 2026',
     highlights: [
@@ -34,7 +42,7 @@ export const RESUME_EXPERIENCE: ResumeExperience[] = [
   },
   {
     company: 'GLOOMDEV',
-    role: 'Web Developer, Intern — Full Stack (Backend Emphasis)',
+    role: 'Web Developer, Intern | Full Stack (Backend Emphasis)',
     location: 'Remote',
     period: 'Jul 2024 - Dec 2024',
     highlights: [
@@ -52,6 +60,37 @@ export const RESUME_EDUCATION: ResumeEducation = {
   period: 'Dec 2021 - Jul 2025',
   detail: 'CGPA: 6.98/10.00',
 }
+
+export const RESUME_CAPABILITIES: ResumeCapability[] = [
+  {
+    title: 'Computer vision systems',
+    summary: 'Build detection, video understanding, OCR, tracking, and dataset pipelines for imperfect real-world inputs.',
+    skills: ['PyTorch', 'YOLO', 'OpenCV', 'V-JEPA', 'DINOv2', 'SAM', 'PaddleOCR'],
+    proofLabel: 'Bear behavior recognition',
+    proofHref: '/projects/bear-behavior-recognition',
+  },
+  {
+    title: 'Generative AI and retrieval',
+    summary: 'Design grounded RAG, agentic research, local language-model, speech, and document intelligence workflows.',
+    skills: ['LangGraph', 'LangChain', 'RAG', 'ChromaDB', 'llama.cpp', 'Gemini SDK', 'Whisper'],
+    proofLabel: 'Paper Tail research agent',
+    proofHref: '/projects/paper-tail',
+  },
+  {
+    title: 'Edge inference and optimization',
+    summary: 'Move models onto constrained hardware with profiling, accelerated runtimes, and deployment-aware architecture.',
+    skills: ['TensorRT', 'DeepStream', 'ONNX', 'CUDA', 'Jetson', 'Raspberry Pi', 'Vulkan'],
+    proofLabel: 'DeepStream optimization',
+    proofHref: '/projects/deepstream-tensorrt-optimization',
+  },
+  {
+    title: 'AI product infrastructure',
+    summary: 'Connect models to reliable APIs, data services, evaluation loops, annotation workflows, and usable products.',
+    skills: ['FastAPI', 'Docker', 'PostgreSQL', 'Redis', 'Kafka', 'GCP Cloud Run', 'Tauri'],
+    proofLabel: 'AI annotation platform',
+    proofHref: '/projects/ai-annotation-platform',
+  },
+]
 
 export const RESUME_SKILLS: Record<string, string[]> = {
   Languages: ['Python', 'C++', 'JavaScript', 'SQL', 'TypeScript'],

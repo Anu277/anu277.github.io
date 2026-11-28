@@ -20,6 +20,33 @@ const projectSlugs = [
 const researchSlugs = ['tesseract-to-paddleocr', 'local-vector-search', 'local-llm-inference', 'vjepa-attentive-probe', 'obb-digit-recognition']
 const titleCase = (slug) => slug.split('-').map((word) => word === 'ai' ? 'AI' : word.charAt(0).toUpperCase() + word.slice(1)).join(' ')
 
+const escapeHtml = (value) => value
+  .replaceAll('&', '&amp;')
+  .replaceAll('<', '&lt;')
+  .replaceAll('>', '&gt;')
+  .replaceAll('"', '&quot;')
+
+const createStaticFallback = (title, description) => `
+      <main class="mx-auto max-w-6xl px-6 py-16" data-static-fallback>
+        <header>
+          <h1>${escapeHtml(title)}</h1>
+          <p>${escapeHtml(description)}</p>
+          <nav aria-label="Primary navigation">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/projects">Projects</a>
+            <a href="/research">Research</a>
+            <a href="/resume">Resume</a>
+            <a href="/contact">Contact</a>
+          </nav>
+        </header>
+        <section aria-labelledby="portfolio-overview-heading">
+          <h2 id="portfolio-overview-heading">AI engineering by Anurag Bheemani</h2>
+          <p>Anurag builds production systems across generative AI, local inference, computer vision, OCR, retrieval, robotics, and edge deployment. Explore the portfolio for detailed engineering decisions, implementation notes, experiments, and practical trade-offs.</p>
+        </section>
+      </main>
+    `
+
 for (const slug of projectSlugs) routes.push([`projects/${slug}`, `${titleCase(slug)} | AI Engineering Case Study`, 'An AI engineering case study by Anurag Bheemani covering the problem, constraints, implementation decisions, and results.'])
 for (const slug of researchSlugs) routes.push([`research/${slug}`, `${titleCase(slug)} | AI Engineering Note`, 'A technical AI engineering note by Anurag Bheemani covering implementation decisions, experiments, and practical trade-offs.'])
 
@@ -35,6 +62,7 @@ for (const [route, title, description] of routes) {
     .replace(/(<meta property="og:description" content=").*?("\s*\/?>)/, `$1${description}$2`)
     .replace(/(<meta name="twitter:title" content=").*?("\s*\/?>)/, `$1${title}$2`)
     .replace(/(<meta name="twitter:description" content=").*?("\s*\/?>)/, `$1${description}$2`)
+    .replace(/(<div id="root">)[\s\S]*?(<\/div>\s*<\/body>)/, `$1${createStaticFallback(title, description)}$2`)
   const directory = join('dist', route)
   await mkdir(directory, { recursive: true })
   await writeFile(join(directory, 'index.html'), html)

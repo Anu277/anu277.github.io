@@ -12,7 +12,7 @@ export const FAQIT_CASE_STUDY: CaseStudy = {
       heading: 'Coordinate-based diversity instead of a growing history',
       paragraphs: [
         'Diversity comes from where the model is pointed, not from telling it what to avoid. A taxonomy of 11 tracks by roughly 15 subtopics by 3 tiers, about 500 addressable cells, is paired with an on-device coverage ledger that counts questions per cell; each request picks the least-covered cell and sends only that one coordinate. The request body is the same size on day one and on day four hundred.',
-        'Track priority is encoded as a weight and divided into coverage, so high-priority areas — LLM engineering, RAG, agents, evaluation, AI system design — surface roughly 1.5x as often as awareness-level topics before cell selection moves on.',
+        'Track priority is encoded as a weight and divided into coverage, so high-priority areas such as LLM engineering, RAG, agents, evaluation, and AI system design surface roughly 1.5x as often as awareness-level topics before cell selection moves on.',
       ],
     },
     {
@@ -36,7 +36,7 @@ export const FAQIT_CASE_STUDY: CaseStudy = {
     "Shipped with no backend: the user's own API key lives in on-device storage and is sent only to the selected provider. That's an acceptable tradeoff for a personal tool used by one person, and would not be for anything distributed to other people's devices.",
   ],
   lessonsLearned: [
-    'A constant-size prompt — one coordinate, not a growing exclusion list — scales to sessions the naive design could not: the request is the same size and cost on day four hundred as day one.',
+    'A constant-size prompt, using one coordinate instead of a growing exclusion list, scales to sessions the naive design could not: the request is the same size and cost on day four hundred as day one.',
     'Verifying third-party API behavior against current provider documentation surfaced real, non-obvious bugs, like an error code that did not match the documented convention, that testing only the happy path would have missed.',
   ],
 }

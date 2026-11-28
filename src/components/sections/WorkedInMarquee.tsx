@@ -1,6 +1,6 @@
 /**
  * Row height is h-7 (1.75rem). The `roll` keyframe in index.css translates
- * by WORKED_IN.length * 1.75rem — keep both in sync if entries are added.
+ * by WORKED_IN.length * 1.75rem; keep both in sync if entries are added.
  */
 const WORKED_IN = [
   { company: 'Eizen AI', detail: 'In-office, Hyderabad' },

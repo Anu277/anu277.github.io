@@ -10,6 +10,7 @@ import { cn } from '@/lib/cn'
 import { ROUTES } from '@/constants/routes'
 import { PROJECTS } from '@/data/projects'
 import { RESEARCH_NOTES } from '@/data/research'
+import { RESUME_EXPERIENCE } from '@/data/resume'
 
 const FEATURED_SLUGS = ['orieon', 'paper-tail', 'industrial-robot-behavior-cloning', 'kitchen-procurement-verification']
 
@@ -43,16 +44,17 @@ export function Home() {
             <RollingTitle
               delay={0.12}
               className="mb-9 text-[3.25rem] font-semibold leading-[0.98] tracking-[-0.055em] text-text-primary text-balance sm:text-[4.6rem] lg:text-[5.7rem]"
-              lines={['I turn AI research', <span key="em" className="font-normal text-text-muted">into systems that work</span>, 'outside the lab.']}
+              lines={['Hola amigos,', <span key="em" className="font-normal text-text-muted">hold your coffee there.</span>, "I'm Anurag."]}
             />
 
             <HeroThesis>
               <p data-hero-item className="mb-9 max-w-[59ch] text-lg leading-relaxed text-text-secondary sm:text-xl">
-                I build production-grade computer vision, generative AI, and edge systems—from the first experiment to deployment on real hardware.
+                I build AI products on LLMs: agentic research assistants, RAG that cites its sources, and local models that run fully offline. My background is computer vision, with detection and video models shipped to edge devices in production.
               </p>
               <div data-hero-item className="flex flex-wrap gap-3">
                 <Link to={ROUTES.projects} className={cn(buttonVariants(), 'px-6')}>Explore selected work <ArrowRight className="size-4" /></Link>
                 <Link to={ROUTES.resume} className={cn(buttonVariants({ variant: 'outline' }), 'px-6')}>View resume</Link>
+                <Link to={ROUTES.about} className={cn(buttonVariants({ variant: 'outline' }), 'px-6')}>About me</Link>
               </div>
             </HeroThesis>
           </div>
@@ -60,9 +62,9 @@ export function Home() {
           <aside className="mt-16 hidden border-l border-border pl-8 lg:block" aria-label="Portfolio overview">
             <p className="mb-7 text-[11px] uppercase tracking-[0.18em] text-text-muted">Current focus</p>
             <div className="space-y-7">
-              <HeroFact value="AI systems" label="Primary focus" />
-              <HeroFact value="Generative AI" label="Local and agentic systems" />
-              <HeroFact value="AI product engineering" label="Research to deployment" />
+              <HeroFact value="Agents & RAG" label="What I build now" />
+              <HeroFact value="Local LLMs" label="AI that runs offline" />
+              <HeroFact value="Computer vision" label="Where I come from" />
             </div>
             <div className="mt-9 border-t border-border pt-6 text-sm text-text-muted"><MapPin className="mr-2 inline size-3.5" />Open to high-impact AI work</div>
           </aside>
@@ -91,7 +93,7 @@ export function Home() {
                 <span className="relative z-10 text-xs uppercase tracking-[0.18em] text-accent">Featured case study</span>
                 <div className="absolute bottom-8 left-8 right-8 z-10 lg:bottom-12 lg:left-12 lg:right-12">
                   <p className="mb-3 font-mono text-xs text-text-muted">01 / OFFLINE AI</p>
-                  <p className="max-w-lg text-2xl font-medium leading-snug text-text-primary sm:text-3xl">Private, on-device intelligence for video—not another cloud-dependent demo.</p>
+                  <p className="max-w-lg text-2xl font-medium leading-snug text-text-primary sm:text-3xl">Private, on-device intelligence for video, not another cloud-dependent demo.</p>
                 </div>
               </div>
               <Link to={ROUTES.project(primaryProject.slug)} className="group flex flex-col justify-between gap-12 p-8 transition-colors hover:bg-surface-elevated lg:p-12">
@@ -122,9 +124,39 @@ export function Home() {
         </Container>
       </Section>
 
+      <Section className="border-y border-border bg-surface/20">
+        <Container>
+          <Reveal className="mb-12 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="section-kicker">Experience</p>
+              <h2 className="max-w-2xl text-3xl font-medium tracking-tight sm:text-4xl">Production work, not only personal experiments.</h2>
+            </div>
+            <Link to={ROUTES.resume} className="inline-flex items-center gap-2 text-sm text-accent hover:text-accent-hover">View full resume <ArrowRight className="size-4" /></Link>
+          </Reveal>
+
+          <div className="grid gap-px border border-border bg-border lg:grid-cols-2">
+            {RESUME_EXPERIENCE.map((experience, index) => (
+              <Reveal key={experience.company} className="flex flex-col bg-background p-7 sm:p-9">
+                <div className="mb-10 flex items-start justify-between gap-6">
+                  <span className="font-mono text-xs text-text-muted">0{index + 1}</span>
+                  <span className="text-right text-xs text-text-muted">{experience.period}</span>
+                </div>
+                <p className="mb-2 text-xs uppercase tracking-[0.14em] text-accent">{experience.company}</p>
+                <h3 className="mb-2 text-xl font-medium text-text-primary">{experience.role}</h3>
+                <p className="mb-7 text-sm text-text-muted">{experience.location}</p>
+                <p className="border-t border-border pt-6 text-sm leading-relaxed text-text-secondary">{experience.highlights[0]}</p>
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </Section>
+
       <Section className="border-y border-border bg-surface/30">
         <Container>
-          <Reveal className="mb-12 max-w-2xl"><p className="section-kicker">How I contribute</p><h2 className="text-3xl font-medium tracking-tight sm:text-4xl">I connect the model to the product around it.</h2></Reveal>
+          <Reveal className="mb-12 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl"><p className="section-kicker">Skills</p><h2 className="text-3xl font-medium tracking-tight sm:text-4xl">I connect the model to the product around it.</h2></div>
+            <Link to={ROUTES.resume} className="inline-flex items-center gap-2 text-sm text-accent hover:text-accent-hover">Explore the full toolkit <ArrowRight className="size-4" /></Link>
+          </Reveal>
           <div className="grid border-l border-t border-border sm:grid-cols-2 lg:grid-cols-4">
             {capabilities.map(({ icon: Icon, title, copy }, index) => (
               <Reveal key={title} className="border-b border-r border-border p-7 lg:p-8">
@@ -146,6 +178,22 @@ export function Home() {
                   <span className="font-mono text-xs text-text-muted">0{index + 1}</span><div><h3 className="mb-1 font-medium group-hover:text-accent">{note.title}</h3><p className="line-clamp-1 text-sm text-text-muted">{note.summary}</p></div><span className="text-xs text-text-muted sm:text-right">{note.readingTime}</span>
                 </Link>
               ))}
+            </div>
+          </Reveal>
+        </Container>
+      </Section>
+
+      <Section className="border-t border-border bg-surface/30">
+        <Container>
+          <Reveal className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:items-end lg:gap-20">
+            <div>
+              <p className="section-kicker">About</p>
+              <h2 className="text-3xl font-medium tracking-tight sm:text-4xl">I care about what happens after the model works.</h2>
+            </div>
+            <div className="border-l border-border pl-7">
+              <p className="mb-5 max-w-[62ch] leading-relaxed text-text-secondary">A promising model is only the beginning. I focus on the engineering that turns research into a reliable product people can actually use.</p>
+              <p className="mb-7 max-w-[62ch] leading-relaxed text-text-secondary">I prefer the right system over the fashionable one, with decisions grounded in constraints, evidence, maintainability, and measurable outcomes.</p>
+              <Link to={ROUTES.about} className="inline-flex items-center gap-2 text-sm text-accent hover:text-accent-hover">More about how I work <ArrowRight className="size-4" /></Link>
             </div>
           </Reveal>
         </Container>

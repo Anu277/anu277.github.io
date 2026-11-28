@@ -18,7 +18,7 @@ export function Research() {
           <SectionHeader
             eyebrow="Technical field notes"
             title="The decisions behind the systems."
-            subtitle="Experiments, trade-offs, benchmarks, and lessons from building AI products—not recycled project summaries."
+            subtitle="Experiments, trade-offs, benchmarks, and lessons from building AI products, not recycled project summaries."
           />
         </Container>
       </Section>

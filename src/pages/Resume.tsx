@@ -1,4 +1,5 @@
-import { ArrowUpRight, Download, MapPin } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Download, MapPin } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { Container } from '@/components/layout/Container'
 import { Section } from '@/components/layout/Section'
 import { SectionHeader } from '@/components/ui/SectionHeader'
@@ -6,6 +7,7 @@ import { buttonVariants } from '@/components/ui/buttonVariants'
 import { cn } from '@/lib/cn'
 import {
   RESUME_ACHIEVEMENTS,
+  RESUME_CAPABILITIES,
   RESUME_EDUCATION,
   RESUME_EXPERIENCE,
   RESUME_SKILLS,
@@ -70,17 +72,49 @@ export function Resume() {
       <Section className="border-y border-border bg-surface/30">
         <Container><div className="grid gap-14 lg:grid-cols-[12rem_1fr]">
             <div><p className="section-kicker">02 / Toolkit</p><h2 className="text-text-primary text-2xl font-medium">Skills</h2></div>
-            <div className="grid grid-cols-1 gap-px border border-border bg-border md:grid-cols-2">
-              {Object.entries(RESUME_SKILLS).map(([category, skills]) => (
-                <div key={category} className="flex flex-col gap-3 bg-background p-6">
-                  <h3 className="text-accent text-[11px] font-medium tracking-[0.14em] uppercase">
-                    {category}
-                  </h3>
-                  <p className="text-text-secondary text-sm leading-relaxed">
-                    {skills.join(' · ')}
-                  </p>
+            <div>
+              <div className="mb-10 max-w-2xl">
+                <p className="text-text-secondary leading-relaxed">
+                  Capability first, tools second. Each area below connects the technology to work where I used it to solve a real engineering problem.
+                </p>
+              </div>
+
+              <div className="mb-12 grid gap-px border border-border bg-border md:grid-cols-2">
+                {RESUME_CAPABILITIES.map((capability, index) => (
+                  <article key={capability.title} className="flex min-h-72 flex-col bg-background p-7">
+                    <div className="mb-10 flex items-center justify-between">
+                      <span className="font-mono text-xs text-text-muted">0{index + 1}</span>
+                      <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
+                    </div>
+                    <h3 className="mb-3 text-lg font-medium text-text-primary">{capability.title}</h3>
+                    <p className="mb-5 text-sm leading-relaxed text-text-secondary">{capability.summary}</p>
+                    <p className="mb-6 text-xs leading-relaxed text-text-muted">{capability.skills.join(' · ')}</p>
+                    <Link
+                      to={capability.proofHref}
+                      className="mt-auto inline-flex items-center gap-2 border-t border-border pt-5 text-sm text-accent transition-colors hover:text-accent-hover"
+                    >
+                      Applied in {capability.proofLabel}
+                      <ArrowRight className="size-4" />
+                    </Link>
+                  </article>
+                ))}
+              </div>
+
+              <div>
+                <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.14em] text-text-muted">Technology index</p>
+                <div className="grid grid-cols-1 gap-px border border-border bg-border md:grid-cols-2">
+                  {Object.entries(RESUME_SKILLS).map(([category, skills]) => (
+                    <div key={category} className="flex flex-col gap-3 bg-background p-6">
+                      <h3 className="text-accent text-[11px] font-medium tracking-[0.14em] uppercase">
+                        {category}
+                      </h3>
+                      <p className="text-text-secondary text-sm leading-relaxed">
+                        {skills.join(' · ')}
+                      </p>
+                    </div>
+                  ))}
                 </div>
-              ))}
+              </div>
             </div>
           </div></Container>
       </Section>

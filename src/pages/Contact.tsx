@@ -21,7 +21,7 @@ export function Contact() {
             <div>
               <p className="section-kicker">Contact / Opportunities</p>
               <h1 className="max-w-4xl text-4xl font-medium leading-[1.05] tracking-[-0.045em] text-balance sm:text-6xl">I&apos;m looking for my next AI engineering role.</h1>
-              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-text-secondary">I&apos;m interested in teams building serious AI products—especially local AI, generative systems, model deployment, and infrastructure that connects research to production.</p>
+              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-text-secondary">I&apos;m interested in teams building serious AI products, especially local AI, generative systems, model deployment, and infrastructure that connects research to production.</p>
             </div>
             <div className="border border-border bg-surface p-6">
               <p className="mb-5 text-[11px] uppercase tracking-[0.16em] text-accent">Availability</p>
