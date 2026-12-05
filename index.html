@@ -2,6 +2,13 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <style>
+      /* Dark first paint, so there is no white flash before the app loads. */
+      html, body { background: #080808; color: #a0a0a0; }
+      /* Plain-HTML copy for search engines; hidden once the app takes over. */
+      [data-static-fallback] { visibility: hidden; }
+    </style>
+    <noscript><style>[data-static-fallback] { visibility: visible; }</style></noscript>
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -68,66 +75,45 @@
       <main class="mx-auto max-w-6xl px-6 py-16" data-static-fallback>
         <header class="max-w-4xl">
           <p>AI Engineer · Hyderabad, India</p>
-          <h1>Anurag Bheemani | AI Engineer building production AI systems</h1>
+          <h1>Anurag Bheemani | AI Engineer</h1>
           <p>
-            I turn artificial intelligence research into reliable systems that work outside the lab. My work spans
-            computer vision, generative AI, local inference, retrieval, OCR, edge deployment, and the infrastructure
-            required to operate machine-learning products in real-world conditions. I take projects from early
-            experiments and model evaluation through backend integration, optimization, deployment, and monitoring.
+            Hola amigos, hold your coffee there. I'm Anurag, an AI engineer in Hyderabad. I build AI products on LLMs:
+            agentic research assistants, RAG that cites its sources, and local models that run fully offline. My
+            background is computer vision, with detection and video models shipped to edge devices in production.
           </p>
           <nav aria-label="Primary navigation">
-            <a href="/about">About</a>
             <a href="/projects">Projects</a>
-            <a href="/research">Research</a>
             <a href="/resume">Resume</a>
+            <a href="/research">Experiments</a>
+            <a href="/about">About</a>
             <a href="/contact">Contact</a>
           </nav>
         </header>
 
         <section aria-labelledby="selected-work-heading">
-          <h2 id="selected-work-heading">Selected AI engineering work</h2>
+          <h2 id="selected-work-heading">Selected work</h2>
+          <h3><a href="/projects/orieon">Orieon: offline AI video player (in beta testing)</a></h3>
           <p>
-            My portfolio focuses on systems where model quality is only one part of the engineering problem. These
-            projects address privacy, latency, limited hardware, imperfect data, operational reliability, and the
-            practical trade-offs involved in moving AI from a prototype into a useful product.
+            A Windows app I designed and built on my own. It transcribes and translates videos in 14+ languages, lets
+            you search inside them, and answers questions about them, all on your own computer with no internet
+            connection. Official site: <a href="https://orieon.in/">orieon.in</a>.
           </p>
-          <h3><a href="/projects/orieon">Orieon: private local video intelligence</a></h3>
+          <h3><a href="/projects/paper-tail">PaperTail: a research assistant that checks its own answers</a></h3>
           <p>
-            Orieon explores offline, on-device understanding for video. It combines local inference, semantic search,
-            and a desktop product experience without depending on cloud processing for the core intelligence.
+            An agentic RAG system for scientific papers. It plans a search, evaluates the evidence, goes back for more
+            when something is missing, and only answers once every claim has a source.
           </p>
-          <h3><a href="/projects/paper-tail">Paper Tail: agentic document research</a></h3>
+          <h3><a href="/projects/deepstream-tensorrt-optimization">Making a video AI model 7.2x faster at Eizen AI</a></h3>
           <p>
-            Paper Tail is a retrieval and research system designed around planning, evidence gathering, and grounded
-            answers rather than a single fixed top-K search step. The work covers retrieval decisions, orchestration,
-            citations, and evaluation for document-heavy workflows.
-          </p>
-          <h3><a href="/projects/industrial-robot-behavior-cloning">Industrial robot behavior cloning</a></h3>
-          <p>
-            This work investigates vision-based behavior learning for industrial robotics, connecting data collection,
-            model training, evaluation, and deployment constraints to produce repeatable behavior on real hardware.
-          </p>
-        </section>
-
-        <section aria-labelledby="capabilities-heading">
-          <h2 id="capabilities-heading">From model research to deployed AI products</h2>
-          <p>
-            I build computer-vision pipelines for detection, tracking, OCR, video understanding, and dataset creation;
-            generative-AI applications using local language models, agentic retrieval, and document grounding; and
-            optimized inference for Jetson, TensorRT, DeepStream, offline desktops, and other constrained environments.
-            I also develop annotation tools, evaluation workflows, APIs, automation, and backend services that keep
-            production machine-learning systems maintainable after the first release.
-          </p>
-          <p>
-            Read the <a href="/research">technical field notes</a> for implementation details and experiments, browse
-            the complete <a href="/projects">project archive</a>, or view my <a href="/resume">experience and skills</a>.
-            If you are building a high-impact AI product and need an engineer who can own the path from research to
-            deployment, <a href="/contact">get in touch</a>.
+            As an AI Engineer at Eizen AI I built computer vision systems for Vantara, including bear-behaviour
+            recognition, a leopard detector taken from 83% to 92% accuracy, and a V-JEPA 2 pipeline cut from 211.9 ms to
+            28.9 ms per clip with TensorRT and DeepStream.
           </p>
         </section>
 
         <footer>
           <p>
+            See all <a href="/projects">projects</a>, my <a href="/resume">resume</a>, or <a href="/contact">get in touch</a>.
             Find Anurag Bheemani on <a href="https://github.com/anu277" rel="me">GitHub</a> and
             <a href="https://linkedin.com/in/anurag-bheemani" rel="me">LinkedIn</a>.
           </p>

@@ -35,14 +35,14 @@ const createStaticFallback = (title, description) => `
             <a href="/">Home</a>
             <a href="/about">About</a>
             <a href="/projects">Projects</a>
-            <a href="/research">Research</a>
+            <a href="/research">Experiments</a>
             <a href="/resume">Resume</a>
             <a href="/contact">Contact</a>
           </nav>
         </header>
         <section aria-labelledby="portfolio-overview-heading">
           <h2 id="portfolio-overview-heading">AI engineering by Anurag Bheemani</h2>
-          <p>Anurag builds production systems across generative AI, local inference, computer vision, OCR, retrieval, robotics, and edge deployment. Explore the portfolio for detailed engineering decisions, implementation notes, experiments, and practical trade-offs.</p>
+          <p>Anurag Bheemani is an AI engineer in Hyderabad who builds AI products on LLMs: agents, RAG and local models that run fully offline. His background is production computer vision at Eizen AI. Explore his projects, resume and field notes.</p>
         </section>
       </main>
     `
