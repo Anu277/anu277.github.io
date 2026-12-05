@@ -36,7 +36,6 @@ export function DetectionHero() {
   const sectionRef = useRef<HTMLElement>(null)
   const boxRef = useRef<HTMLDivElement>(null)
   const labelRef = useRef<HTMLSpanElement>(null)
-  const frameRef = useRef<HTMLSpanElement>(null)
 
   // Type the headline word by word, like a live transcript.
   useEffect(() => {
@@ -56,7 +55,6 @@ export function DetectionHero() {
     const label = labelRef.current
     if (!section || !box || !label) return
 
-    let frames = 0
     let raf = 0
     let visible = false
     let locked: Element | null = null
@@ -85,9 +83,6 @@ export function DetectionHero() {
     }
 
     const tick = (time: number) => {
-      frames += 1
-      if (frameRef.current) frameRef.current.textContent = String(frames).padStart(6, '0')
-
       if (visible) {
         let target: { x: number; y: number; w: number; h: number }
         let text: string
@@ -125,7 +120,7 @@ export function DetectionHero() {
       section.addEventListener('pointermove', onMove)
       section.addEventListener('pointerleave', onLeave)
     }
-    if (!reducedMotion) raf = requestAnimationFrame(tick)
+    if (trackPointer) raf = requestAnimationFrame(tick)
 
     return () => {
       cancelAnimationFrame(raf)
@@ -141,28 +136,7 @@ export function DetectionHero() {
       <div className="pv-grid pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="pv-scanline pointer-events-none absolute inset-x-0 top-0 h-40" aria-hidden="true" />
 
-      {/* Camera HUD */}
-      <div className="pointer-events-none absolute inset-x-0 top-5 hidden font-mono text-[11px] text-text-muted sm:block" aria-hidden="true">
-        <Container className="flex justify-between">
-          <span><span className="pv-rec mr-2 text-accent">●</span>REC · cam-01 · hyderabad</span>
-          <span>model: anurag-v26 · runs offline</span>
-        </Container>
-      </div>
-      <div className="pointer-events-none absolute inset-x-0 bottom-5 hidden font-mono text-[11px] text-text-muted sm:block" aria-hidden="true">
-        <Container className="flex justify-end">
-          <span>frame <span ref={frameRef}>000000</span> · 28.9 ms</span>
-        </Container>
-      </div>
-
       <Container className="relative flex min-h-[calc(100svh-4rem)] flex-col justify-center py-24">
-        <p className="mb-8 font-mono text-xs text-text-muted">
-          {done ? (
-            <><span className="text-accent">[done]</span> 3 lines transcribed · 0 network calls</>
-          ) : (
-            <><span className="text-accent">[00:00:0{Math.min(typed, 9)}]</span> transcribing · en · offline</>
-          )}
-        </p>
-
         <h1 className="mb-10 text-[3rem] font-semibold leading-[1.02] tracking-[-0.05em] text-text-primary sm:text-[4.6rem] lg:text-[6rem]" aria-label="Hola amigos, hold your coffee there. I'm Anurag.">
           {HEADLINE.map((line, lineIndex) => (
             <span key={line.label} className="block" aria-hidden="true">
