@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, ArrowUpRight, Play, WifiOff } from 'lucide-react'
+import { ArrowRight, Play, WifiOff } from 'lucide-react'
 import { Container } from '@/components/layout/Container'
 import { ROUTES } from '@/constants/routes'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { cn } from '@/lib/cn'
 import { useInView } from './useInView'
+import { OfficialSiteLink } from './OfficialSiteLink'
 
 const DURATION = 360
 const SEGMENTS = [
@@ -83,7 +84,7 @@ export function OrieonDemo() {
             Orieon is a Windows app I designed, built and launched on my own. It transcribes and translates any video, lets you search inside it, and answers questions about it. Everything runs on your own computer, with no internet connection needed.
           </p>
           <div className="mt-6 flex items-center gap-5 text-sm">
-            <a href="https://orieon.in/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-accent hover:text-accent-hover">orieon.in <ArrowUpRight className="size-4" /></a>
+            <OfficialSiteLink href="https://orieon.in/" label="orieon.in" />
             <Link to={ROUTES.project('orieon')} className="inline-flex items-center gap-1.5 text-text-secondary hover:text-accent">Case study <ArrowRight className="size-4" /></Link>
           </div>
         </div>
