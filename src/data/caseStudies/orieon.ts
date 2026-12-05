@@ -57,6 +57,12 @@ export const ORIEON_CASE_STUDY: CaseStudy = {
   ],
   metrics: [
     {
+      label: 'Faster transcription',
+      value: '~7x',
+      context:
+        'Real-time factor cut from 0.85 to 0.12 by moving the core to C++ and choosing CUDA, Vulkan, or CPU automatically for each machine.',
+    },
+    {
       label: 'Transcription speedup (large model)',
       value: '10.7x',
       context:
