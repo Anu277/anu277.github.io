@@ -8,6 +8,7 @@ import { buttonVariants } from '@/components/ui/buttonVariants'
 import { cn } from '@/lib/cn'
 import { SOCIAL_LINKS } from '@/constants/social'
 import { useDocumentMeta } from '@/hooks/useDocumentMeta'
+import { PAGE_META } from '@/constants/pageMeta'
 import '@/components/preview/preview.css'
 
 const OTHER_LINKS = [
@@ -52,7 +53,7 @@ function CopyEmailButton() {
 }
 
 export function Contact() {
-  useDocumentMeta('Contact, Anurag Bheemani', 'Contact Anurag Bheemani about AI, ML, software and forward deployed engineering roles. Email, LinkedIn and GitHub.')
+  useDocumentMeta(PAGE_META.contact.title, PAGE_META.contact.description)
   const time = useHyderabadTime()
 
   return (

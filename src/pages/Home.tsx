@@ -9,9 +9,13 @@ import { AgentTrace } from '@/components/preview/AgentTrace'
 import { ThenNow } from '@/components/preview/ThenNow'
 import { ROUTES } from '@/constants/routes'
 import { RESEARCH_NOTES } from '@/data/research'
+import { PAGE_META } from '@/constants/pageMeta'
+import { useDocumentMeta } from '@/hooks/useDocumentMeta'
 import '@/components/preview/preview.css'
 
 export function Home() {
+  useDocumentMeta(PAGE_META.home.title, PAGE_META.home.description)
+
   return (
     <>
       <DetectionHero />

@@ -7,6 +7,7 @@ import { ROUTES } from '@/constants/routes'
 import { RESEARCH_NOTES } from '@/data/research'
 import { groupedNotes, projectFor } from '@/data/research/groups'
 import { useDocumentMeta } from '@/hooks/useDocumentMeta'
+import { PAGE_META } from '@/constants/pageMeta'
 import type { ResearchNote } from '@/types/research'
 
 const totalMinutes = RESEARCH_NOTES.reduce((sum, n) => sum + (parseInt(n.readingTime, 10) || 0), 0)
@@ -41,10 +42,7 @@ function NoteRow({ note, index, featured }: { note: ResearchNote; index: number;
 }
 
 export function Research() {
-  useDocumentMeta(
-    'Experiments, Anurag Bheemani',
-    'Short write-ups of real technical decisions from my projects: the problem, the options, what I picked, and what I measured.',
-  )
+  useDocumentMeta(PAGE_META.research.title, PAGE_META.research.description)
   const groups = groupedNotes()
   let counter = 0
 

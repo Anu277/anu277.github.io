@@ -1,11 +1,10 @@
+import { fullTitle } from '@/constants/pageMeta'
 import { useEffect } from 'react'
 
 export function useDocumentMeta(title: string, description?: string) {
   useEffect(() => {
     const previousTitle = document.title
-    const resolvedTitle = title.includes('AI Engineer')
-      ? title
-      : `${title} | AI Engineer`
+    const resolvedTitle = fullTitle(title)
     document.title = resolvedTitle
 
     const canonicalUrl = new URL(window.location.pathname, 'https://anurawg.in').href

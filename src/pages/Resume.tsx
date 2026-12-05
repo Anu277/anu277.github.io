@@ -20,6 +20,7 @@ import {
   RESUME_SUMMARY,
 } from '@/data/resume'
 import { useDocumentMeta } from '@/hooks/useDocumentMeta'
+import { PAGE_META } from '@/constants/pageMeta'
 import { useActiveSection } from '@/hooks/useActiveSection'
 
 const PDF = '/Anurag_Bheemani_Resume.pdf'
@@ -47,7 +48,7 @@ function ResumeSection({ id, title, children }: { id: string; title: string; chi
 }
 
 export function Resume() {
-  useDocumentMeta('Resume, Anurag Bheemani', RESUME_SUMMARY)
+  useDocumentMeta(PAGE_META.resume.title, PAGE_META.resume.description)
   const active = useActiveSection(SECTION_IDS)
 
   const jump = (id: string) => {

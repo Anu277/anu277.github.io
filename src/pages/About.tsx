@@ -9,6 +9,7 @@ import { buttonVariants } from '@/components/ui/buttonVariants'
 import { cn } from '@/lib/cn'
 import { ROUTES } from '@/constants/routes'
 import { useDocumentMeta } from '@/hooks/useDocumentMeta'
+import { PAGE_META } from '@/constants/pageMeta'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import portrait from '@/assets/images/portrait-halftone-dark.png'
 import '@/components/preview/preview.css'
@@ -130,10 +131,7 @@ function Timeline() {
 }
 
 export function About() {
-  useDocumentMeta(
-    'About, Anurag Bheemani',
-    'Anurag Bheemani is an AI engineer in Hyderabad building LLM agents, RAG and local AI, with a background in production computer vision.',
-  )
+  useDocumentMeta(PAGE_META.about.title, PAGE_META.about.description)
 
   return (
     <>

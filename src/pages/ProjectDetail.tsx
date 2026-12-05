@@ -13,6 +13,7 @@ import { PROJECTS } from '@/data/projects'
 import { CASE_STUDIES } from '@/data/caseStudies'
 import { RESEARCH_NOTES } from '@/data/research'
 import { useDocumentMeta } from '@/hooks/useDocumentMeta'
+import { projectMeta } from '@/constants/pageMeta'
 import { useActiveSection } from '@/hooks/useActiveSection'
 import type { CaseStudy } from '@/types/caseStudy'
 import type { Project } from '@/types/project'
@@ -87,10 +88,8 @@ export function ProjectDetail() {
   const project = PROJECTS.find((p) => p.slug === slug)
   const caseStudy = slug ? CASE_STUDIES[slug] : undefined
 
-  useDocumentMeta(
-    project ? `${project.title}, Anurag Bheemani` : 'Project not found',
-    caseStudy?.executiveSummary ?? project?.summary,
-  )
+  const meta = project ? projectMeta(project, caseStudy) : undefined
+  useDocumentMeta(meta?.title ?? 'Project not found', meta?.description)
 
   const blocks = useMemo(() => (caseStudy ? buildBlocks(caseStudy) : []), [caseStudy])
   const ids = useMemo(() => ['summary', ...blocks.map((b) => b.id)], [blocks])

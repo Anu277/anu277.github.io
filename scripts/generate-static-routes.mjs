@@ -1,24 +1,23 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { createServer } from 'vite'
 
 const origin = 'https://anurawg.in'
-const routes = [
-  ['about', 'About Anurag Bheemani | AI Engineer', 'AI Engineer building reliable products from research, models, and real-world deployment constraints.'],
-  ['projects', 'AI Engineering Projects | Anurag Bheemani', 'Production AI systems and case studies across generative AI, local inference, computer vision, robotics, and edge deployment.'],
-  ['research', 'AI Engineering Research Notes | Anurag Bheemani', 'Technical notes on AI architecture, inference, retrieval, OCR, evaluation, and deployment trade-offs.'],
-  ['resume', 'Resume | Anurag Bheemani, AI Engineer', 'Experience, skills, education, and achievements of AI Engineer Anurag Bheemani.'],
-  ['contact', 'Contact Anurag Bheemani | AI Engineer', 'Contact Anurag Bheemani about AI, ML, software and forward deployed engineering roles.'],
-]
 
-const projectSlugs = [
-  'bear-behavior-recognition', 'leopard-auto-annotation-pipeline', 'kitchen-procurement-verification',
-  'industrial-robot-behavior-cloning', 'deepstream-tensorrt-optimization', 'ocr-platform-migration',
-  'dataset-labeling-automation', 'ai-annotation-platform', 'production-rag-platform',
-  'backend-infrastructure', 'paper-tail', 'faqit', 'orieon', 'face-sorter',
-  'hand-sign-recognition', 'music-recommendation-system',
+// Load the real site data (TypeScript + path aliases) through Vite, so every page's
+// static HTML gets the same title and description the app sets at runtime.
+const vite = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true, hmr: false } })
+const { PAGE_META, fullTitle, projectMeta, noteMeta } = await vite.ssrLoadModule('/src/constants/pageMeta.ts')
+const { PROJECTS } = await vite.ssrLoadModule('/src/data/projects.ts')
+const { CASE_STUDIES } = await vite.ssrLoadModule('/src/data/caseStudies/index.ts')
+const { RESEARCH_NOTES } = await vite.ssrLoadModule('/src/data/research/index.ts')
+await vite.close()
+
+const routes = [
+  ...['about', 'projects', 'research', 'resume', 'contact'].map((route) => ({ route, ...PAGE_META[route] })),
+  ...PROJECTS.map((p) => ({ route: `projects/${p.slug}`, ...projectMeta(p, CASE_STUDIES[p.slug]) })),
+  ...RESEARCH_NOTES.map((n) => ({ route: `research/${n.slug}`, ...noteMeta(n) })),
 ]
-const researchSlugs = ['tesseract-to-paddleocr', 'local-vector-search', 'local-llm-inference', 'vjepa-attentive-probe', 'obb-digit-recognition']
-const titleCase = (slug) => slug.split('-').map((word) => word === 'ai' ? 'AI' : word.charAt(0).toUpperCase() + word.slice(1)).join(' ')
 
 const escapeHtml = (value) => value
   .replaceAll('&', '&amp;')
@@ -47,25 +46,33 @@ const createStaticFallback = (title, description) => `
       </main>
     `
 
-for (const slug of projectSlugs) routes.push([`projects/${slug}`, `${titleCase(slug)} | AI Engineering Case Study`, 'An AI engineering case study by Anurag Bheemani covering the problem, constraints, implementation decisions, and results.'])
-for (const slug of researchSlugs) routes.push([`research/${slug}`, `${titleCase(slug)} | AI Engineering Note`, 'A technical AI engineering note by Anurag Bheemani covering implementation decisions, experiments, and practical trade-offs.'])
+/** Replace a tag's attribute value; a function replacer so `$` in text is never treated as a pattern. */
+const setAttr = (html, pattern, value) => html.replace(pattern, (_, start, end) => `${start}${escapeHtml(value)}${end}`)
+
+const applyMeta = (html, { url, title, description }) => {
+  let out = html.replace(/<title>.*?<\/title>/, () => `<title>${escapeHtml(title)}</title>`)
+  out = out.replace(/<meta\s+name="description"[\s\S]*?\/\s*>/, () => `<meta name="description" content="${escapeHtml(description)}" />`)
+  out = setAttr(out, /(<link rel="canonical" href=").*?("\s*\/?>)/, url)
+  out = setAttr(out, /(<meta property="og:url" content=").*?("\s*\/?>)/, url)
+  out = setAttr(out, /(<meta property="og:title" content=").*?("\s*\/?>)/, title)
+  out = setAttr(out, /(<meta property="og:description" content=").*?("\s*\/?>)/, description)
+  out = setAttr(out, /(<meta name="twitter:title" content=").*?("\s*\/?>)/, title)
+  out = setAttr(out, /(<meta name="twitter:description" content=").*?("\s*\/?>)/, description)
+  return out
+}
 
 const template = await readFile('dist/index.html', 'utf8')
-for (const [route, title, description] of routes) {
-  const url = `${origin}/${route}`
-  const html = template
-    .replace(/<title>.*?<\/title>/, `<title>${title}</title>`)
-    .replace(/<meta\s+name="description"[\s\S]*?\/\s*>/, `<meta name="description" content="${description}" />`)
-    .replace(/(<link rel="canonical" href=").*?("\s*\/?>)/, `$1${url}$2`)
-    .replace(/(<meta property="og:url" content=").*?("\s*\/?>)/, `$1${url}$2`)
-    .replace(/(<meta property="og:title" content=").*?("\s*\/?>)/, `$1${title}$2`)
-    .replace(/(<meta property="og:description" content=").*?("\s*\/?>)/, `$1${description}$2`)
-    .replace(/(<meta name="twitter:title" content=").*?("\s*\/?>)/, `$1${title}$2`)
-    .replace(/(<meta name="twitter:description" content=").*?("\s*\/?>)/, `$1${description}$2`)
-    .replace(/(<div id="root">)[\s\S]*?(<\/div>\s*<\/body>)/, `$1${createStaticFallback(title, description)}$2`)
+
+// Home: meta only; its hand-written static fallback in index.html stays as is.
+await writeFile('dist/index.html', applyMeta(template, { url: `${origin}/`, title: PAGE_META.home.title, description: PAGE_META.home.description }))
+
+for (const { route, title, description } of routes) {
+  const resolvedTitle = fullTitle(title)
+  const html = applyMeta(template, { url: `${origin}/${route}`, title: resolvedTitle, description })
+    .replace(/(<div id="root">)[\s\S]*?(<\/div>\s*<\/body>)/, (_, open, close) => `${open}${createStaticFallback(resolvedTitle, description)}${close}`)
   const directory = join('dist', route)
   await mkdir(directory, { recursive: true })
   await writeFile(join(directory, 'index.html'), html)
 }
 
-console.log(`Generated ${routes.length} SEO route entry files.`)
+console.log(`Generated ${routes.length} SEO route entry files with per-page titles and descriptions.`)

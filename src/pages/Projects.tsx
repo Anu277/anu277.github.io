@@ -7,6 +7,7 @@ import { cn } from '@/lib/cn'
 import { ROUTES } from '@/constants/routes'
 import { PROJECTS } from '@/data/projects'
 import { useDocumentMeta } from '@/hooks/useDocumentMeta'
+import { PAGE_META } from '@/constants/pageMeta'
 import type { Project, ProjectCategory } from '@/types/project'
 
 const CATEGORIES: ProjectCategory[] = ['Computer Vision', 'Generative AI', 'Edge AI', 'AI Infrastructure', 'Robotics', 'Backend', 'Desktop', 'Research']
@@ -97,7 +98,7 @@ function PreviewPanel({ project }: { project: Project }) {
 }
 
 export function Projects() {
-  useDocumentMeta('Projects, Anurag Bheemani', 'Every project Anurag Bheemani has built: his own AI products, production computer vision at Eizen AI, and backend work.')
+  useDocumentMeta(PAGE_META.projects.title, PAGE_META.projects.description)
   const [filter, setFilter] = useState<ProjectCategory | 'All'>('All')
 
   const counts = useMemo(() => {

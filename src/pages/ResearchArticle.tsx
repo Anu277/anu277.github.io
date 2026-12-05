@@ -8,6 +8,7 @@ import { ROUTES } from '@/constants/routes'
 import { RESEARCH_NOTE_BODIES, RESEARCH_NOTES } from '@/data/research'
 import { orderedNotes, projectFor } from '@/data/research/groups'
 import { useDocumentMeta } from '@/hooks/useDocumentMeta'
+import { noteMeta } from '@/constants/pageMeta'
 import { useActiveSection } from '@/hooks/useActiveSection'
 
 const slugify = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
@@ -52,7 +53,8 @@ export function ResearchArticle() {
   const sections = slug ? RESEARCH_NOTE_BODIES[slug] : undefined
   const articleRef = useRef<HTMLElement>(null)
 
-  useDocumentMeta(note ? `${note.title}, Anurag Bheemani` : 'Article not found', note?.summary)
+  const meta = note ? noteMeta(note) : undefined
+  useDocumentMeta(meta?.title ?? 'Article not found', meta?.description)
 
   const toc = useMemo(() => (sections ?? []).map((s) => ({ id: slugify(s.heading), title: s.heading })), [sections])
   const ids = useMemo(() => toc.map((t) => t.id), [toc])
