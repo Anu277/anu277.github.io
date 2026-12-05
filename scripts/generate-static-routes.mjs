@@ -68,11 +68,25 @@ await writeFile('dist/index.html', applyMeta(template, { url: `${origin}/`, titl
 
 for (const { route, title, description } of routes) {
   const resolvedTitle = fullTitle(title)
-  const html = applyMeta(template, { url: `${origin}/${route}`, title: resolvedTitle, description })
+  const html = applyMeta(template, { url: `${origin}/${route}/`, title: resolvedTitle, description })
     .replace(/(<div id="root">)[\s\S]*?(<\/div>\s*<\/body>)/, (_, open, close) => `${open}${createStaticFallback(resolvedTitle, description)}${close}`)
   const directory = join('dist', route)
   await mkdir(directory, { recursive: true })
   await writeFile(join(directory, 'index.html'), html)
 }
 
-console.log(`Generated ${routes.length} SEO route entry files with per-page titles and descriptions.`)
+// Sitemap built from the same routes, using the final trailing-slash URLs the host serves.
+const priority = (route) => (route.includes('/') ? '0.7' : '0.8')
+const entries = [
+  { loc: `${origin}/`, freq: 'monthly', priority: '1.0' },
+  ...routes.map(({ route }) => ({ loc: `${origin}/${route}/`, freq: 'monthly', priority: priority(route) })),
+  { loc: `${origin}/orieon-architecture.html`, freq: 'yearly', priority: '0.6' },
+]
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${entries.map((e) => `  <url>\n    <loc>${e.loc}</loc>\n    <changefreq>${e.freq}</changefreq>\n    <priority>${e.priority}</priority>\n  </url>`).join('\n')}
+</urlset>
+`
+await writeFile('dist/sitemap.xml', sitemap)
+
+console.log(`Generated ${routes.length} SEO route entry files and a sitemap with ${entries.length} URLs.`)

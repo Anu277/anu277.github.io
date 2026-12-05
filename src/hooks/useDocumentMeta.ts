@@ -7,7 +7,9 @@ export function useDocumentMeta(title: string, description?: string) {
     const resolvedTitle = fullTitle(title)
     document.title = resolvedTitle
 
-    const canonicalUrl = new URL(window.location.pathname, 'https://anurawg.in').href
+    // The host (Netlify) serves each page at a trailing-slash URL (/about -> /about/), so point canonical there.
+    const path = window.location.pathname.endsWith('/') ? window.location.pathname : `${window.location.pathname}/`
+    const canonicalUrl = new URL(path, 'https://anurawg.in').href
     const canonicalElement = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
     const previousCanonical = canonicalElement?.href ?? null
     if (canonicalElement) canonicalElement.href = canonicalUrl
