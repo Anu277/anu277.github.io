@@ -1,0 +1,95 @@
+/* Styles for the homepage redesign preview (/preview). */
+
+.pv-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 78%);
+}
+
+/* Corner brackets for detection boxes */
+.pv-bracket {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--color-accent);
+}
+.pv-bracket.tl { top: -1px; left: -1px; border-top-width: 2px; border-left-width: 2px; }
+.pv-bracket.tr { top: -1px; right: -1px; border-top-width: 2px; border-right-width: 2px; }
+.pv-bracket.bl { bottom: -1px; left: -1px; border-bottom-width: 2px; border-left-width: 2px; }
+.pv-bracket.br { bottom: -1px; right: -1px; border-bottom-width: 2px; border-right-width: 2px; }
+
+.pv-caret {
+  display: inline-block;
+  width: 0.08em;
+  height: 0.9em;
+  margin-left: 0.06em;
+  vertical-align: -0.08em;
+  background: var(--color-accent);
+  animation: pv-blink 1s steps(1) infinite;
+}
+
+@keyframes pv-blink {
+  50% { opacity: 0; }
+}
+
+.pv-rec {
+  animation: pv-blink 1.4s steps(1) infinite;
+}
+
+/* One-off scan over the detectable keywords after the headline is typed */
+.pv-detect {
+  position: relative;
+  white-space: nowrap;
+}
+.pv-detect::after {
+  content: '';
+  position: absolute;
+  inset: -3px -5px;
+  border: 1px solid var(--color-accent);
+  opacity: 0;
+  pointer-events: none;
+}
+.pv-scan .pv-detect::after {
+  animation: pv-flash 0.9s ease-out both;
+  animation-delay: calc(var(--i, 0) * 160ms);
+}
+
+@keyframes pv-flash {
+  0% { opacity: 0; transform: scale(1.15); }
+  25% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; }
+}
+
+.pv-scanline {
+  background: linear-gradient(to bottom, transparent, rgba(255, 106, 0, 0.08), transparent);
+  animation: pv-scan 6s linear infinite;
+}
+
+@keyframes pv-scan {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100vh); }
+}
+
+/* Abstract "video" scene for the Orieon demo */
+.pv-scene {
+  background:
+    radial-gradient(circle at 28% 38%, rgba(255, 106, 0, 0.35), transparent 32%),
+    radial-gradient(circle at 72% 64%, rgba(90, 120, 255, 0.22), transparent 38%),
+    linear-gradient(160deg, #141414, #0b0b0b);
+  animation: pv-drift 14s ease-in-out infinite alternate;
+  background-size: 140% 140%;
+}
+
+@keyframes pv-drift {
+  from { background-position: 0% 0%; }
+  to { background-position: 100% 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-scanline,
+  .pv-scene,
+  .pv-caret,
+  .pv-rec { animation: none; }
+}
