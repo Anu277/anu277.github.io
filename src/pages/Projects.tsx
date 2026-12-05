@@ -17,7 +17,8 @@ const GROUPS: { id: string; title: string; note: string; match: (p: Project) => 
   { id: 'gloomdev', title: 'GLOOMDEV', note: 'Web Developer Intern · Jul – Dec 2024', match: (p) => p.company === 'GloomDev' },
 ]
 
-const byDifficulty = (a: Project, b: Project) => b.difficulty - a.difficulty
+// Featured projects (Orieon) first, then hardest first.
+const byDifficulty = (a: Project, b: Project) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || b.difficulty - a.difficulty
 
 function shortDuration(duration: string) {
   const years = duration.match(/\d{4}/g)
@@ -35,15 +36,19 @@ function ProjectRow({ project, index, active, onActivate }: { project: Project; 
         className={cn(
           'group relative grid grid-cols-[2.25rem_1fr_auto] items-start gap-4 border-b border-border py-5 pl-3 pr-1 transition-colors sm:grid-cols-[3rem_1fr_auto] sm:py-6',
           active ? 'lg:bg-surface' : 'hover:bg-surface/60',
+          project.featured && 'bg-accent/[0.06] hover:bg-accent/[0.09] lg:bg-accent/[0.06]',
         )}
       >
-        <span className={cn('absolute inset-y-0 left-0 w-0.5 transition-colors', active ? 'lg:bg-accent' : 'bg-transparent')} aria-hidden="true" />
+        <span className={cn('absolute inset-y-0 left-0 w-0.5 transition-colors', project.featured ? 'w-1 bg-accent' : active ? 'lg:bg-accent' : 'bg-transparent')} aria-hidden="true" />
         <span className="pt-1 font-mono text-xs text-text-muted">{String(index).padStart(2, '0')}</span>
         <span className="min-w-0">
-          <span className={cn('block text-lg font-medium leading-snug tracking-tight transition-colors sm:text-xl', active ? 'text-text-primary lg:text-accent' : 'text-text-primary')}>
+          {project.featured && (
+            <span className="mb-2 inline-block bg-accent px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-background">Featured</span>
+          )}
+          <span className={cn('block text-lg font-medium leading-snug tracking-tight transition-colors sm:text-xl', active || project.featured ? 'text-text-primary lg:text-accent' : 'text-text-primary', project.featured && 'sm:text-2xl')}>
             {project.title}
           </span>
-          <span className="mt-1.5 block text-sm leading-relaxed text-text-secondary line-clamp-3 lg:line-clamp-1">{project.summary}</span>
+          <span className="mt-1.5 text-sm leading-relaxed text-text-secondary line-clamp-3 lg:line-clamp-1">{project.summary}</span>
           <span className="mt-2.5 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] text-text-muted">
             {project.categories.map((category) => <span key={category}>{category}</span>)}
             {project.status !== 'Shipped' && <span className="text-accent">{project.status}</span>}
@@ -105,8 +110,8 @@ export function Projects() {
   const groups = GROUPS.map((group) => ({ ...group, projects: filtered.filter(group.match).sort(byDifficulty) })).filter((g) => g.projects.length > 0)
   const ordered = groups.flatMap((g) => g.projects)
 
-  const [activeSlug, setActiveSlug] = useState<string | undefined>(ordered[0]?.slug)
-  const active = ordered.find((p) => p.slug === activeSlug) ?? ordered[0]
+  const [activeSlug, setActiveSlug] = useState<string | undefined>((ordered.find((p) => p.featured) ?? ordered[0])?.slug)
+  const active = ordered.find((p) => p.slug === activeSlug) ?? ordered.find((p) => p.featured) ?? ordered[0]
 
   const ownCount = PROJECTS.filter((p) => p.origin === 'Personal').length
   let rowIndex = 0
