@@ -3,7 +3,6 @@ import { Mail } from 'lucide-react'
 import { Container } from '@/components/layout/Container'
 import { NAV_LINKS } from '@/constants/nav'
 import { SOCIAL_LINKS } from '@/constants/social'
-import { ROUTES } from '@/constants/routes'
 import { GithubIcon, LinkedinIcon } from '@/components/ui/icons'
 
 export function Footer() {
@@ -31,14 +30,6 @@ export function Footer() {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link
-                to={ROUTES.resume}
-                className="text-text-secondary hover:text-text-primary text-sm transition-colors"
-              >
-                Resume
-              </Link>
-            </li>
           </ul>
         </nav>
 
