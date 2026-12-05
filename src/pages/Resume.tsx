@@ -2,6 +2,7 @@ import { ArrowRight, ArrowUpRight, Download, MapPin } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Container } from '@/components/layout/Container'
 import { Section } from '@/components/layout/Section'
+import { RichText } from '@/components/ui/RichText'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { buttonVariants } from '@/components/ui/buttonVariants'
 import { cn } from '@/lib/cn'
@@ -59,7 +60,7 @@ export function Resume() {
                         key={point}
                         className="text-text-secondary relative pl-4 text-sm leading-relaxed before:absolute before:left-0 before:top-2.5 before:size-1 before:bg-accent"
                       >
-                        {point}
+                        <RichText text={point} />
                       </li>
                     ))}
                   </ul>

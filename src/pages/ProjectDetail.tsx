@@ -100,18 +100,33 @@ export function ProjectDetail() {
               </h1>
             </div>
 
-            {project.links?.repo && (
+            {(project.links?.demo || project.links?.repo) && (
               <div className="flex flex-wrap items-center gap-5">
-                <a
-                  href={project.links.repo}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-accent hover:text-accent-hover flex w-fit items-center gap-1.5 text-xs"
-                >
-                  View repository
-                  <ArrowUpRight className="size-3.5" strokeWidth={1.5} />
-                </a>
-                <GithubRepoBadge repoUrl={project.links.repo} />
+                {project.links.demo && (
+                  <a
+                    href={project.links.demo}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-accent hover:text-accent-hover flex w-fit items-center gap-1.5 text-xs"
+                  >
+                    Visit {project.links.demo.replace(/^https?:\/\/|\/$/g, '')}
+                    <ArrowUpRight className="size-3.5" strokeWidth={1.5} />
+                  </a>
+                )}
+                {project.links.repo && (
+                  <>
+                    <a
+                      href={project.links.repo}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-accent hover:text-accent-hover flex w-fit items-center gap-1.5 text-xs"
+                    >
+                      View repository
+                      <ArrowUpRight className="size-3.5" strokeWidth={1.5} />
+                    </a>
+                    <GithubRepoBadge repoUrl={project.links.repo} />
+                  </>
+                )}
               </div>
             )}
 

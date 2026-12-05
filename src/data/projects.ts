@@ -198,6 +198,7 @@ export const PROJECTS: Project[] = [
     featured: true,
     links: {
       repo: 'https://github.com/anu277/orieon-frontend',
+      demo: 'https://orieon.in/',
     },
   },
   {

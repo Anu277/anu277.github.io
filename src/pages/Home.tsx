@@ -5,6 +5,7 @@ import { Section } from '@/components/layout/Section'
 import { Reveal } from '@/components/animations/Reveal'
 import { RollingTitle } from '@/components/animations/RollingTitle'
 import { HeroThesis } from '@/components/sections/HeroThesis'
+import { RichText } from '@/components/ui/RichText'
 import { buttonVariants } from '@/components/ui/buttonVariants'
 import { cn } from '@/lib/cn'
 import { ROUTES } from '@/constants/routes'
@@ -96,15 +97,27 @@ export function Home() {
                   <p className="max-w-lg text-2xl font-medium leading-snug text-text-primary sm:text-3xl">Private, on-device intelligence for video, not another cloud-dependent demo.</p>
                 </div>
               </div>
-              <Link to={ROUTES.project(primaryProject.slug)} className="group flex flex-col justify-between gap-12 p-8 transition-colors hover:bg-surface-elevated lg:p-12">
+              <div className="group relative flex flex-col justify-between gap-12 p-8 transition-colors hover:bg-surface-elevated lg:p-12">
                 <div>
-                  <div className="mb-8 flex items-start justify-between gap-5"><span className="border border-accent/40 px-2.5 py-1 text-xs text-accent">{primaryProject.status}</span><ArrowUpRight className="size-5 text-text-muted transition group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-accent" /></div>
+                  <div className="mb-8 flex items-start justify-between gap-5">
+                    <span className="border border-accent/40 px-2.5 py-1 text-xs text-accent">{primaryProject.status}</span>
+                    <div className="flex items-center gap-4">
+                      {primaryProject.links?.demo && (
+                        <a href={primaryProject.links.demo} target="_blank" rel="noopener noreferrer" className="relative z-10 inline-flex items-center gap-1.5 text-sm text-accent hover:text-accent-hover">
+                          {primaryProject.links.demo.replace(/^https:\/\/|\/$/g, '')} <ArrowUpRight className="size-4" />
+                        </a>
+                      )}
+                      <Link to={ROUTES.project(primaryProject.slug)} aria-label={`${primaryProject.title} case study`} className="after:absolute after:inset-0">
+                        <ArrowUpRight className="size-5 text-text-muted transition group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-accent" />
+                      </Link>
+                    </div>
+                  </div>
                   <p className="mb-3 text-sm text-text-muted">{primaryProject.categories.join(' · ')}</p>
                   <h3 className="mb-5 text-3xl font-medium tracking-tight">{primaryProject.title}</h3>
                   <p className="leading-relaxed text-text-secondary">{primaryProject.summary}</p>
                 </div>
                 <div className="border-t border-border pt-6"><p className="mb-3 text-[11px] uppercase tracking-[0.16em] text-text-muted">Built with</p><p className="text-sm text-text-primary">{primaryProject.technologies.slice(0, 5).join(' · ')}</p></div>
-              </Link>
+              </div>
             </Reveal>
           )}
 
@@ -144,7 +157,7 @@ export function Home() {
                 <p className="mb-2 text-xs uppercase tracking-[0.14em] text-accent">{experience.company}</p>
                 <h3 className="mb-2 text-xl font-medium text-text-primary">{experience.role}</h3>
                 <p className="mb-7 text-sm text-text-muted">{experience.location}</p>
-                <p className="border-t border-border pt-6 text-sm leading-relaxed text-text-secondary">{experience.highlights[0]}</p>
+                <p className="border-t border-border pt-6 text-sm leading-relaxed text-text-secondary"><RichText text={experience.highlights[0]} /></p>
               </Reveal>
             ))}
           </div>
