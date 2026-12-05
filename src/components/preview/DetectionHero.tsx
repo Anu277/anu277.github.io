@@ -7,6 +7,7 @@ import { cn } from '@/lib/cn'
 import { ROUTES } from '@/constants/routes'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { hasFinePointer } from './useInView'
+import { PressureGrid } from './PressureGrid'
 
 const HEADLINE: { words: string[]; muted?: boolean; label: string }[] = [
   { words: ['Hola', 'amigos,'], label: 'greeting' },
@@ -133,8 +134,7 @@ export function DetectionHero() {
 
   return (
     <section ref={sectionRef} className="relative overflow-hidden border-b border-border">
-      <div className="pv-grid pointer-events-none absolute inset-0" aria-hidden="true" />
-      <div className="pv-scanline pointer-events-none absolute inset-x-0 top-0 h-40" aria-hidden="true" />
+      <PressureGrid areaRef={sectionRef} />
 
       <Container className="relative flex min-h-[calc(100svh-4rem)] flex-col justify-center py-24">
         <h1 className="mb-10 text-[3rem] font-semibold leading-[1.02] tracking-[-0.05em] text-text-primary sm:text-[4.6rem] lg:text-[6rem]" aria-label="Hola amigos, hold your coffee there. I'm Anurag.">
