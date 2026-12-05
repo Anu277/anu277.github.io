@@ -7,7 +7,7 @@ const routes = [
   ['projects', 'AI Engineering Projects | Anurag Bheemani', 'Production AI systems and case studies across generative AI, local inference, computer vision, robotics, and edge deployment.'],
   ['research', 'AI Engineering Research Notes | Anurag Bheemani', 'Technical notes on AI architecture, inference, retrieval, OCR, evaluation, and deployment trade-offs.'],
   ['resume', 'Resume | Anurag Bheemani, AI Engineer', 'Experience, skills, education, and achievements of AI Engineer Anurag Bheemani.'],
-  ['contact', 'Contact Anurag Bheemani | AI Engineer', 'Contact Anurag Bheemani about AI engineering roles and opportunities.'],
+  ['contact', 'Contact Anurag Bheemani | AI Engineer', 'Contact Anurag Bheemani about AI, ML, software and forward deployed engineering roles.'],
 ]
 
 const projectSlugs = [

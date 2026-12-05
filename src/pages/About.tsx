@@ -17,7 +17,7 @@ const FACTS = [
   { label: 'Role', value: 'AI Engineer' },
   { label: 'Based in', value: 'Hyderabad, India' },
   { label: 'Education', value: 'B.Tech CS (AI & ML), 2025' },
-  { label: 'Open to', value: 'AI engineering roles' },
+  { label: 'Open to', value: 'AI, ML, software and forward deployed engineering roles' },
 ]
 
 const TIMELINE = [
@@ -243,8 +243,8 @@ export function About() {
           <Reveal className="flex flex-col items-start gap-8 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="section-kicker">Next step</p>
-              <h2 className="max-w-2xl text-3xl font-medium tracking-tight sm:text-4xl">I&apos;m looking for a team solving real AI engineering problems.</h2>
-              <p className="mt-4 max-w-[58ch] leading-relaxed text-text-secondary">If your team works across models, systems and real product constraints, I&apos;d like to hear about the role.</p>
+              <h2 className="max-w-2xl text-3xl font-medium tracking-tight sm:text-4xl">I&apos;m looking for a team building real products.</h2>
+              <p className="mt-4 max-w-[58ch] leading-relaxed text-text-secondary">AI engineering is my first choice, and I&apos;m also open to ML, software and forward deployed engineering roles. If that fits your team, I&apos;d like to hear about it.</p>
             </div>
             <div className="flex flex-wrap gap-3">
               <Link to={ROUTES.contact} className={cn(buttonVariants(), 'px-6')}>Get in touch <ArrowRight className="size-4" /></Link>

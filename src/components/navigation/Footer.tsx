@@ -73,7 +73,7 @@ export function Footer() {
 
       <Container className="border-border flex flex-col gap-2 border-t py-6 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-text-muted text-xs">&copy; {year} Anurag Bheemani.</p>
-        <p className="text-text-muted text-xs">Hyderabad, India · Open to AI engineering opportunities</p>
+        <p className="text-text-muted text-xs">Hyderabad, India · Open to AI, ML, software and FDE roles</p>
       </Container>
     </footer>
   )
