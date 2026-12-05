@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes, useParams } from 'react-router-dom'
 import { Layout } from '@/components/layout/Layout'
 import { Home } from '@/pages/Home'
 import { About } from '@/pages/About'
@@ -6,11 +6,16 @@ import { Projects } from '@/pages/Projects'
 import { ProjectDetail } from '@/pages/ProjectDetail'
 import { Research } from '@/pages/Research'
 import { ResearchArticle } from '@/pages/ResearchArticle'
-import { Blog } from '@/pages/Blog'
-import { BlogArticle } from '@/pages/BlogArticle'
 import { Resume } from '@/pages/Resume'
 import { Contact } from '@/pages/Contact'
 import { NotFound } from '@/pages/NotFound'
+import { ROUTES } from '@/constants/routes'
+
+/** The old blog was never published; send any /blog link to the Experiments notes instead. */
+function BlogRedirect() {
+  const { slug } = useParams<{ slug: string }>()
+  return <Navigate to={slug ? ROUTES.researchArticle(slug) : ROUTES.research} replace />
+}
 
 function App() {
   return (
@@ -22,8 +27,8 @@ function App() {
         <Route path="projects/:slug" element={<ProjectDetail />} />
         <Route path="research" element={<Research />} />
         <Route path="research/:slug" element={<ResearchArticle />} />
-        <Route path="blog" element={<Blog />} />
-        <Route path="blog/:slug" element={<BlogArticle />} />
+        <Route path="blog" element={<BlogRedirect />} />
+        <Route path="blog/:slug" element={<BlogRedirect />} />
         <Route path="resume" element={<Resume />} />
         <Route path="contact" element={<Contact />} />
         <Route path="*" element={<NotFound />} />
