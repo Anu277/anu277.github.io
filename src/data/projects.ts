@@ -179,7 +179,7 @@ export const PROJECTS: Project[] = [
     slug: 'orieon',
     title: 'Orieon: Offline AI Video Player',
     summary:
-      'A commercial offline AI desktop video player for Windows: automatic transcription, translation, semantic search, and AI chat, with no cloud dependency.',
+      'An offline AI desktop video player for Windows, independently designed and developed and currently in beta testing: automatic transcription, translation, semantic search, and AI chat, with no cloud dependency.',
     categories: ['Desktop', 'Generative AI'],
     technologies: [
       'Tauri',
@@ -191,7 +191,7 @@ export const PROJECTS: Project[] = [
       'ONNX Runtime',
       'CUDA',
     ],
-    status: 'Shipped',
+    status: 'Beta Testing',
     difficulty: 9,
     duration: '2025',
     origin: 'Personal',

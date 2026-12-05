@@ -8,7 +8,7 @@ export type ProjectCategory =
   | 'Desktop'
   | 'Research'
 
-export type ProjectStatus = 'Shipped' | 'In Progress' | 'Prototype' | 'Archived'
+export type ProjectStatus = 'Shipped' | 'Beta Testing' | 'In Progress' | 'Prototype' | 'Archived'
 
 export type ProjectOrigin = 'Personal' | 'Company'
 

@@ -81,7 +81,7 @@ export function OrieonDemo() {
           <p className="section-kicker">My product · Orieon</p>
           <h2 className="max-w-3xl text-3xl font-medium tracking-tight sm:text-5xl">I built Orieon, a video player that understands what it plays.</h2>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-text-secondary">
-            Orieon is a Windows app I designed, built and launched on my own. It transcribes and translates any video, lets you search inside it, and answers questions about it. Everything runs on your own computer, with no internet connection needed.
+            Orieon is a Windows app I designed and built on my own, now in beta testing. I built the AI engine, the desktop app, and the backend for licensing and payments. It transcribes and translates any video, lets you search inside it, and answers questions about it. Everything runs on your own computer, with no internet connection needed.
           </p>
           <div className="mt-6 flex items-center gap-5 text-sm">
             <OfficialSiteLink href="https://orieon.in/" label="orieon.in" />

@@ -3,7 +3,7 @@ import type { CaseStudy } from '@/types/caseStudy'
 export const ORIEON_CASE_STUDY: CaseStudy = {
   slug: 'orieon',
   executiveSummary:
-    'Orieon is a commercial offline AI desktop video player for Windows. It runs automatic transcription, translation across 14+ languages, semantic search, AI chat, and document analysis entirely on-device, with no cloud dependency for inference. Built with Tauri, React, C++, and Rust.',
+    'Orieon is an offline AI desktop video player for Windows that I independently designed and developed, currently in beta testing. It runs automatic transcription, translation across 14+ languages, semantic search, AI chat, and document analysis entirely on-device, with no cloud dependency for inference. Built with Tauri, React, C++, and Rust.',
   problem: [
     'Most AI video tools depend on a network connection: video and transcripts are sent to a server, processed, and results come back over an API call. That model breaks down for anyone who needs to work with video offline, or who doesn’t want their content leaving their machine.',
     'Orieon addresses that directly: transcription, translation, semantic search, and chat all run locally, using local model inference instead of a cloud API.',
