@@ -42,12 +42,13 @@ export function AgentTrace() {
   return (
     <section ref={sectionRef} className="border-b border-border py-20 md:py-28">
       <Container>
-        <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="section-kicker">PaperTail · agentic RAG</p>
-            <h2 className="max-w-3xl text-3xl font-medium tracking-tight sm:text-5xl">It doesn't just retrieve. <span className="text-text-muted">It checks its own work.</span></h2>
-          </div>
-          <Link to={ROUTES.project('paper-tail')} className="inline-flex items-center gap-1.5 text-sm text-accent hover:text-accent-hover">Case study <ArrowRight className="size-4" /></Link>
+        <div className="mb-12">
+          <p className="section-kicker">My project · PaperTail</p>
+          <h2 className="max-w-3xl text-3xl font-medium tracking-tight sm:text-5xl">I built PaperTail, a research assistant that checks its own answers.</h2>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-text-secondary">
+            You ask PaperTail a question about scientific papers. Instead of grabbing the first matching paragraphs, it plans a search, reads the evidence, goes back for more when something is missing, and only answers once every claim has a source. Here is one question going through it, step by step.
+          </p>
+          <Link to={ROUTES.project('paper-tail')} className="mt-6 inline-flex items-center gap-1.5 text-sm text-accent hover:text-accent-hover">Case study <ArrowRight className="size-4" /></Link>
         </div>
 
         <div className="grid border border-border lg:grid-cols-[1fr_1.3fr]">
@@ -114,7 +115,7 @@ export function AgentTrace() {
             </div>
           ))}
         </div>
-        <p className="mt-3 font-mono text-[11px] text-text-muted">Illustrative trace. The benchmark numbers come from PaperTail's evaluation runs.</p>
+        <p className="mt-3 font-mono text-[11px] text-text-muted">Animated example of how PaperTail works. The numbers above are from its real evaluation runs.</p>
       </Container>
     </section>
   )

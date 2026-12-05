@@ -9,8 +9,8 @@ import { useInView } from './useInView'
 
 const SLOWDOWN = 12 // 1 ms of real latency is shown as 12 ms on screen
 const LANES = [
-  { name: 'PyTorch baseline', ms: 211.9, fast: false },
-  { name: 'TensorRT FP16 + DeepStream', ms: 28.9, fast: true },
+  { name: 'Before · standard PyTorch', ms: 211.9, fast: false },
+  { name: 'After · my TensorRT + DeepStream pipeline', ms: 28.9, fast: true },
 ]
 const MAX_MS = LANES[0].ms
 
@@ -88,13 +88,11 @@ export function BenchmarkRace() {
   return (
     <section ref={sectionRef} className="border-b border-border py-20 md:py-28">
       <Container>
-        <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="section-kicker">Benchmarks</p>
-            <h2 className="max-w-2xl text-3xl font-medium tracking-tight sm:text-5xl">Same model. <span className="text-accent">7.2×</span> less waiting.</h2>
-          </div>
-          <p className="max-w-sm text-sm leading-relaxed text-text-secondary">
-            V-JEPA 2 (375.5M parameters), one 16-frame clip. Both runs are slowed down 12× so you can watch them.
+        <div className="mb-12">
+          <p className="section-kicker">My work at Eizen AI · AI Engineer</p>
+          <h2 className="max-w-3xl text-3xl font-medium tracking-tight sm:text-5xl">I made a video AI model run <span className="text-accent">7.2×</span> faster.</h2>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-text-secondary">
+            At Eizen AI I built computer vision systems for Vantara, an animal rescue centre in Gujarat. One large video model (V-JEPA 2) took 212 ms to analyse each clip. I rebuilt how it runs on the GPU, with NVIDIA TensorRT and DeepStream, and brought that down to 29 ms. Here are the before and after versions racing, slowed down 12× so you can see the gap.
           </p>
         </div>
 
@@ -142,11 +140,12 @@ export function BenchmarkRace() {
           </div>
         </div>
 
-        <div className="mt-px grid gap-px border border-t-0 border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
-          <StatTile active={inView} from={83} to={92} suffix="%" caption="83% → 92%" label="Leopard detection accuracy after DINO-assisted auto-annotation" href={ROUTES.project('leopard-auto-annotation-pipeline')} />
-          <StatTile active={inView} from={67} to={20} suffix=" ms" caption="67 ms → 20 ms" label="Per-frame latency after merging the Kafka consumer and inference service" />
-          <StatTile active={inView} from={0} to={70} prefix="−" suffix="%" caption="model-assisted pre-labeling" label="Labeling time with the semi-automatic annotation platform" href={ROUTES.project('ai-annotation-platform')} />
-          <StatTile active={inView} from={0} to={75.5} decimals={1} suffix="%" caption="5 behavior classes" label="Bear-behavior accuracy from a probe on frozen V-JEPA 2.1" href={ROUTES.project('bear-behavior-recognition')} />
+        <p className="mb-4 mt-14 text-sm text-text-secondary">Other results from the same job:</p>
+        <div className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+          <StatTile active={inView} from={83} to={92} suffix="%" caption="leopard detection" label="Accuracy of the leopard detector, up from 83%. I had AI pre-label the training images, with people checking samples." href={ROUTES.project('leopard-auto-annotation-pipeline')} />
+          <StatTile active={inView} from={67} to={20} suffix=" ms" caption="live camera pipeline" label="Time to process each video frame, down from 67 ms, after I merged two services into one." />
+          <StatTile active={inView} from={0} to={70} prefix="−" suffix="%" caption="annotation tool" label="Less time spent labeling images, using an annotation tool I built that pre-labels them for you." href={ROUTES.project('ai-annotation-platform')} />
+          <StatTile active={inView} from={0} to={75.5} decimals={1} suffix="%" caption="bear behaviour" label="Accuracy at recognising 5 bear behaviours from camera footage." href={ROUTES.project('bear-behavior-recognition')} />
         </div>
       </Container>
     </section>

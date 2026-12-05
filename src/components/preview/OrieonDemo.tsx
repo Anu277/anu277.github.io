@@ -76,12 +76,13 @@ export function OrieonDemo() {
   return (
     <section ref={sectionRef} className="border-b border-border py-20 md:py-28">
       <Container>
-        <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="section-kicker">Orieon · shipped product</p>
-            <h2 className="max-w-3xl text-3xl font-medium tracking-tight sm:text-5xl">A video player that understands what it plays. <span className="text-text-muted">Offline.</span></h2>
-          </div>
-          <div className="flex items-center gap-5 text-sm">
+        <div className="mb-12">
+          <p className="section-kicker">My product · Orieon</p>
+          <h2 className="max-w-3xl text-3xl font-medium tracking-tight sm:text-5xl">I built Orieon, a video player that understands what it plays.</h2>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-text-secondary">
+            Orieon is a Windows app I designed, built and launched on my own. It transcribes and translates any video, lets you search inside it, and answers questions about it. Everything runs on your own computer, with no internet connection needed.
+          </p>
+          <div className="mt-6 flex items-center gap-5 text-sm">
             <a href="https://orieon.in/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-accent hover:text-accent-hover">orieon.in <ArrowUpRight className="size-4" /></a>
             <Link to={ROUTES.project('orieon')} className="inline-flex items-center gap-1.5 text-text-secondary hover:text-accent">Case study <ArrowRight className="size-4" /></Link>
           </div>
@@ -92,7 +93,7 @@ export function OrieonDemo() {
           <div className="border-b border-border p-4 sm:p-6 lg:border-b-0 lg:border-r">
             <div className="pv-scene relative aspect-video overflow-hidden">
               <div className="absolute left-3 top-3 flex items-center gap-1.5 bg-background/70 px-2 py-1 font-mono text-[10px] text-text-secondary">
-                <WifiOff className="size-3" /> no network
+                <WifiOff className="size-3" /> works offline
               </div>
               <div className="absolute inset-0 grid place-items-center">
                 <div className="grid size-14 place-items-center rounded-full border border-white/15 bg-background/40">
@@ -153,7 +154,7 @@ export function OrieonDemo() {
             </div>
           </div>
         </div>
-        <p className="mt-3 font-mono text-[11px] text-text-muted">Simulated demo of Orieon's transcription and chat. The real app runs all of this on your own machine.</p>
+        <p className="mt-3 font-mono text-[11px] text-text-muted">Animated example of Orieon's live subtitles and video chat.</p>
       </Container>
     </section>
   )
