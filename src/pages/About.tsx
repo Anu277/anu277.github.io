@@ -45,7 +45,7 @@ const TIMELINE = [
     title: 'AI Engineer',
     place: 'Eizen AI · Hyderabad and Vantara, Gujarat',
     body: 'Computer vision in production: bear-behaviour recognition, a leopard detector taken from 83% to 92% accuracy, and a video model made 7.2× faster on NVIDIA hardware.',
-    link: { label: 'See the work', to: ROUTES.projects },
+    link: { label: 'See the projects', to: ROUTES.projects },
   },
   {
     when: 'Now',

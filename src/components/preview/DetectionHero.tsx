@@ -162,7 +162,7 @@ export function DetectionHero() {
         </p>
 
         <div className="flex flex-wrap gap-3">
-          <Link data-detect="cta" to={ROUTES.projects} className={cn(buttonVariants(), 'px-6')}>See the work <ArrowRight className="size-4" /></Link>
+          <Link data-detect="cta" to={ROUTES.projects} className={cn(buttonVariants(), 'px-6')}>See my projects <ArrowRight className="size-4" /></Link>
           <Link data-detect="cta" to={ROUTES.resume} className={cn(buttonVariants({ variant: 'outline' }), 'px-6')}>View resume</Link>
           <Link data-detect="cta" to={ROUTES.about} className={cn(buttonVariants({ variant: 'outline' }), 'px-6')}>About me</Link>
         </div>

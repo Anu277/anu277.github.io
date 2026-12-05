@@ -97,7 +97,7 @@ function PreviewPanel({ project }: { project: Project }) {
 }
 
 export function Projects() {
-  useDocumentMeta('Work, Anurag Bheemani', 'Every project Anurag Bheemani has built: his own AI products, production computer vision at Eizen AI, and backend work.')
+  useDocumentMeta('Projects, Anurag Bheemani', 'Every project Anurag Bheemani has built: his own AI products, production computer vision at Eizen AI, and backend work.')
   const [filter, setFilter] = useState<ProjectCategory | 'All'>('All')
 
   const counts = useMemo(() => {
@@ -120,7 +120,7 @@ export function Projects() {
     <>
       <section className="border-b border-border">
         <Container className="py-16 md:py-24">
-          <p className="section-kicker">Work</p>
+          <p className="section-kicker">Projects</p>
           <h1 className="mb-6 max-w-4xl text-4xl font-semibold leading-[1.05] tracking-[-0.04em] text-text-primary text-balance sm:text-6xl">
             Everything I&apos;ve built, in one place.
           </h1>
@@ -144,7 +144,7 @@ export function Projects() {
                   onClick={() => { setFilter(c); setActiveSlug(undefined) }}
                   className={cn('flex shrink-0 items-center gap-2 border px-3.5 py-2 text-xs transition-colors', isActive ? 'border-accent bg-accent text-background' : 'border-border text-text-secondary hover:border-text-muted hover:text-text-primary')}
                 >
-                  {c === 'All' ? 'All work' : c}
+                  {c === 'All' ? 'All projects' : c}
                   <span className={cn('font-mono text-[10px]', isActive ? 'text-background/70' : 'text-text-muted')}>{count}</span>
                 </button>
               )

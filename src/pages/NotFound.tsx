@@ -10,7 +10,7 @@ import { useDocumentMeta } from '@/hooks/useDocumentMeta'
 import '@/components/preview/preview.css'
 
 const QUICK_LINKS = [
-  { label: 'Work', to: ROUTES.projects },
+  { label: 'Projects', to: ROUTES.projects },
   { label: 'Resume', to: ROUTES.resume },
   { label: 'About', to: ROUTES.about },
   { label: 'Contact', to: ROUTES.contact },
@@ -47,7 +47,7 @@ export function NotFound() {
 
             <div className="mb-10 flex flex-wrap gap-3">
               <Link to={ROUTES.home} className={cn(buttonVariants(), 'px-6')}>Back to home <ArrowRight className="size-4" /></Link>
-              <Link to={ROUTES.projects} className={cn(buttonVariants({ variant: 'outline' }), 'px-6')}>See the work</Link>
+              <Link to={ROUTES.projects} className={cn(buttonVariants({ variant: 'outline' }), 'px-6')}>See my projects</Link>
             </div>
 
             <nav aria-label="Other pages" className="flex flex-wrap gap-x-6 gap-y-2 border-t border-border pt-6 text-sm">
